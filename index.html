@@ -370,6 +370,6 @@ $('invite').onclick=async()=>{const url=home+'?t='+tid;if(navigator.share){try{a
   db.collection('expenses').onSnapshot(on('expenses',s=>exp=list(s)),bad);
   db.collection('pays').onSnapshot(on('pays',s=>pays=list(s).sort((a,b)=>a.at-b.at)),bad);
   db.collection('places').onSnapshot(on('places',s=>{places=list(s);pDraw()}),bad);
-  db.doc('settings/main').onSnapshot(on('settings',s=>{set=s.exists?{...s.data()}:{};if(tab==='places'&&!map&&set.kakao)mOpen()}),bad);
+  db.doc('settings/main').onSnapshot(on('settings',s=>{set=s.exists?{...s.data()}:{};pDraw();if(tab==='places'&&!map&&set.kakao)mOpen()}),bad);
 })();
 }</script></body></html>

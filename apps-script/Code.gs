@@ -1,4 +1,7 @@
-/** 우리 여행 정산 저장소 @OnlyCurrentDoc */
+/**
+ * @OnlyCurrentDoc
+ */
+// 우리 여행 정산 저장소: 이 시트 하나만 다룹니다
 // 이 코드는 고칠 필요 없이 그대로 붙여넣으면 됩니다.
 const N='n',S='s',B='b',M='m',L='l',C='c';
 const TABS={
