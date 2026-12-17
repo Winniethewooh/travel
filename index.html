@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>우리 여행 정산</title>
+<html lang="ko"><head><meta charset="utf-8"><title>여행</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
@@ -34,7 +34,7 @@ header .w{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;mi
 .ex{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;width:100%;min-height:72px;padding:10px 0;text-align:left;border-radius:8px}.ci{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.ex b{font-size:17px}.ex small{display:block;line-height:1.4}
 .none{text-align:center;padding:44px 0;color:var(--sub)}.none button{margin-top:14px}
 </style>
-<header><div class="w"><span></span><div><small id="who">&nbsp;</small><h1><button id="trip" aria-label="여행 이름 바꾸기">우리 여행 정산</button></h1></div><button id="menu" aria-label="여행 설정"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<header><div class="w"><span></span><div><small id="who">&nbsp;</small><h1><button id="trip" aria-label="여행 이름 바꾸기">&nbsp;</button></h1></div><button id="menu" aria-label="여행 설정"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <div class="w"><p id="warn" class="sub" role="status" hidden></p></div>
 <main class="w" id="vMoney"><form id="intro" hidden style="margin-top:40px"><h2>구글 시트 연결하기</h2><p class="sub">친구라면 받은 링크로 다시 들어와주세요. 처음 만드는 사람만 Apps Script의 웹 앱 주소를 붙여넣으면 돼요.</p><label>웹 앱 주소<input id="iUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="iErr" role="alert" style="color:var(--red);min-height:1.5em"></p><button class="pri">연결</button></form>
 <div id="sum"><div><section style="padding:0"><p class="k">지금까지 쓴 돈</p><p class="num v" id="total">0원</p><p class="k" id="per" style="min-height:40px;line-height:40px">불러오는 중</p></section><section style="padding:0" id="mineB" hidden><p class="k" id="mineK">보낼 돈</p><p class="num v" id="mine">0원</p><button class="go" id="mineGo">정산 보기</button></section></div>
@@ -145,7 +145,7 @@ const me=()=>[ls.get('trip-me')].find(i=>mem.some(m=>m.id===i));
 function draw(){
   if(!ready())return;
   const{sum,out,net}=calc(),two=mem.length>1,i_=me();
-  $('trip').textContent=set.name||'우리 여행 정산';$('total').textContent=won(sum);
+  $('trip').textContent=document.title=set.name||'여행';$('total').textContent=won(sum);
   $('who').textContent=mem.length?name(i_||mem[0].id)+(two?` 외 ${mem.length-1}명`:''):'';
   $('per').textContent=mem.length?`${mem.length}명이 함께`:'';
   $('mem').innerHTML=mem.length?`<div class="chips">${mem.map(m=>`<button data-m="${esc(m.id)}" aria-label="${esc(m.name)} 수정">${esc(m.name)}</button>`).join('')}</div>`:'<p class="sub">나를 포함해서 모두 추가해주세요.</p>';
@@ -204,7 +204,7 @@ $('fN').onsubmit=async e=>{e.preventDefault();const v=$('nIn').value.trim();if(v
 $('trip').onclick=()=>nameDlg('여행 이름',set.name||'',v=>save(()=>db.doc('settings/main').set({...set,name:v})));
 $('mem').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const{id,...m}=mem.find(x=>x.id===b.dataset.m);nameDlg('멤버 이름',m.name,v=>{if(mem.some(x=>x.id!==id&&x.name===v)){$('nErr').textContent='같은 이름이 있어요.';return false}return save(()=>db.doc('members/'+id).set({...m,name:v}))},async()=>{if(exp.some(x=>x.by===id||(x.for||[]).includes(id))||pays.some(x=>x.from===id||x.to===id)){$('nErr').textContent='지출이나 송금 기록에 들어 있어서 뺄 수 없어요.';return}if(await save(()=>db.doc('members/'+id).delete()))$('nDlg').close()})};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch{toast('복사가 막혔어요. 길게 눌러 복사해주세요.')}};
-$('copy').onclick=()=>{const{sum,out}=calc();copy([`${set.name||'우리 여행 정산'} 총 ${won(sum)}`,'',...out.map(p=>`${name(p.from)} → ${name(p.to)} ${won(p.amt)}`),...(out.length?[]:['보낼 돈 없음'])].join('\n'))};
+$('copy').onclick=()=>{const{sum,out}=calc();copy([`${set.name||'여행'} 총 ${won(sum)}`,'',...out.map(p=>`${name(p.from)} → ${name(p.to)} ${won(p.amt)}`),...(out.length?[]:['보낼 돈 없음'])].join('\n'))};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
 // 단축어가 연 링크(#add-...) 처리: 같은 문구는 한 번만 자동 등록
 let last='';
@@ -358,7 +358,7 @@ const openDb=()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
   return{many,doc,collection:c=>({doc:i=>doc(c+'/'+(i||id())),add:d=>doc(c+'/'+id()).set(d),onSnapshot:f=>{const g=s=>f({docs:Object.entries(s[c]||{}).map(([i,d])=>({id:i,data:()=>d})),metadata:{}});subs.push(g);fire(g)}})}};
 $('link').textContent=API;
-$('invite').onclick=async()=>{const url=home+'?t='+tid;if(navigator.share){try{await navigator.share({title:set.name||'우리 여행 정산',url})}catch{}}else copy(url)};
+$('invite').onclick=async()=>{const url=home+'?t='+tid;if(navigator.share){try{await navigator.share({title:set.name||'여행',url})}catch{}}else copy(url)};
 (async()=>{
   if(!okId){const old=ls.get('trip-id');if(old&&!tid&&/^[\w-]{30,120}$/.test(old)){location.replace(home+'?t='+old+location.hash);return}
     $('per').textContent='';$('vPlace').hidden=$('tabs').hidden=$('sum').hidden=$('menu').hidden=$('exp').hidden=$('bar').hidden=true;$('vMoney').hidden=$('intro').hidden=false;document.body.classList.remove('onmap');if(tid)$('iErr').textContent='링크가 잘못됐어요. 받은 링크를 다시 확인해주세요.';
